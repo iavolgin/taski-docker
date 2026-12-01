@@ -108,6 +108,15 @@ jobs:
           context: ./frontend/
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/taski_frontend:latest
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs:
+      - build_frontend_and_push_to_docker_hub
+      - build_and_push_to_docker_hub
+    steps:
+      - name: Images are bui;t and pushed
+        run: echo 'Evrything is ready!!!'
   
   send_message:
     runs-on: ubuntu-latest
